@@ -1,5 +1,4 @@
-# Ideas con IA para impacto
-
+# IMPACT AI
 This workspace is one local web application containing fifteen Spanish-language prototypes for small businesses, public services, and community participation. The project pages are not independent applications: they share one Python server, one browser script, and one stylesheet.
 
 The prototypes use Ollama for text generation. The pedestrian-accessibility photo review also needs a vision-capable Ollama model. Results are drafts for human review, not legal, accessibility, or fact-checking determinations.
