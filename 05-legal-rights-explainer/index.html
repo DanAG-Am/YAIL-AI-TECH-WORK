@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Explicador accesible de derechos</title>
+  <link rel="stylesheet" href="/shared/styles.css">
+</head>
+<body class="theme-reader" data-layout="rights-comparison">
+  <main class="shell reader-shell">
+    <a class="back-link" href="/">← Inicio</a>
+    <header class="rights-header">
+      <p class="eyebrow">Acceso a la información · lectura clara</p>
+      <h1>Lee el derecho sin perder de vista la fuente.</h1>
+      <p>Pega un fragmento público y pide una explicación para una audiencia concreta. Conserva el enlace para volver al documento completo.</p>
+    </header>
+    <section class="rights-comparison">
+      <p class="notice">La explicación se limita al fragmento que compartas; puede omitir excepciones o contexto de otras secciones. No sustituye asesoría jurídica.</p>
+      <form data-assist-form data-project="rights-explainer">
+        <div class="rights-context">
+          <div class="field">
+            <label for="jurisdiction">País o jurisdicción</label>
+            <input id="jurisdiction" name="jurisdiction" required maxlength="200">
+          </div>
+          <div class="field">
+            <label for="audience">¿A quién va dirigida la explicación?</label>
+            <input id="audience" name="audience" required maxlength="300" placeholder="Por ejemplo: personas que solicitan una licencia municipal">
+          </div>
+          <div class="field">
+            <label for="source_name">Título del documento</label>
+            <input id="source_name" name="source_name" required maxlength="300">
+          </div>
+        </div>
+        <div class="rights-source">
+          <div class="field">
+            <label for="source_url">Enlace público original</label>
+            <input id="source_url" name="source_url" type="url" required maxlength="1000" placeholder="https://">
+          </div>
+          <div class="field">
+            <label for="source_text">Texto original</label>
+            <textarea id="source_text" name="source_text" required maxlength="16000" placeholder="Pega el artículo o párrafo público que quieres explicar."></textarea>
+          </div>
+        </div>
+        <p id="form-error" class="error-message" role="alert"></p>
+        <button type="submit">Crear versión clara</button>
+      </form>
+      <section id="result" class="result rights-result" tabindex="-1" aria-labelledby="result-title" hidden>
+        <h2 id="result-title">Explicación accesible</h2>
+        <p id="result-text" class="result-text"></p>
+        <button id="speak-result" class="secondary" type="button">Escuchar esta explicación</button>
+      </section>
+    </section>
+  </main>
+  <script src="/shared/app.js" defer></script>
+</body>
+</html>

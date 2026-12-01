@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tablero de evidencia de impacto</title>
+  <link rel="stylesheet" href="/shared/styles.css">
+</head>
+<body class="theme-impact" data-layout="impact-report">
+  <main class="shell impact-shell">
+    <a class="back-link" href="/">← Inicio</a>
+    <header class="impact-heading">
+      <p class="eyebrow">Seguimiento de programas · datos agregados</p>
+      <h1>¿Qué cambió durante el programa?</h1>
+      <p>Registra participación, adopción y ventas en los mismos periodos. Una variación observada no demuestra por sí sola qué la causó.</p>
+    </header>
+    <section class="impact-workbench">
+      <section class="impact-form-panel">
+        <form data-assist-form data-project="impact-dashboard" id="impact-form">
+          <div class="field">
+            <label for="program">Nombre del programa o cohorte</label>
+            <input id="program" name="program" required maxlength="300" placeholder="Acompañamiento comercial, cohorte abril–junio">
+          </div>
+          <fieldset class="impact-counts">
+            <legend>Participación</legend>
+            <div class="form-grid">
+              <label class="field">Personas inscritas<input name="participants" type="number" min="0" step="1" required></label>
+              <label class="field">Personas que completaron<input name="completed" type="number" min="0" step="1" required></label>
+              <label class="field">Negocios atendidos<input name="businesses" type="number" min="0" step="1" required></label>
+              <label class="field">Negocios que adoptaron una práctica<input name="adopting" type="number" min="0" step="1" required></label>
+            </div>
+          </fieldset>
+          <fieldset class="impact-counts">
+            <legend>Ventas mensuales promedio (misma moneda)</legend>
+            <div class="form-grid">
+              <label class="field">Antes del programa<input name="baseline_sales" type="number" min="0" step="any" required></label>
+              <label class="field">En el seguimiento<input name="followup_sales" type="number" min="0" step="any" required></label>
+            </div>
+          </fieldset>
+          <p class="hint">Ingresa solo cifras agregadas. No pegues nombres, expedientes ni registros individuales.</p>
+          <p id="form-error" class="error-message" role="alert"></p>
+          <button type="submit">Crear una lectura de resultados</button>
+        </form>
+      </section>
+      <section class="impact-report" aria-live="polite">
+        <h2>Cifras de lectura rápida</h2>
+        <dl class="impact-metrics">
+          <div><dt>Personas que completaron</dt><dd id="completion-rate">—</dd></div>
+          <div><dt>Negocios que adoptaron una práctica</dt><dd id="adoption-rate">—</dd></div>
+          <div><dt>Cambio observado en ventas</dt><dd id="sales-change">—</dd></div>
+        </dl>
+        <p class="hint">Estas cifras describen una variación; por sí solas no prueban que el programa la causó.</p>
+      </section>
+    </section>
+    <section id="result" class="result impact-result" tabindex="-1" aria-labelledby="result-title" hidden>
+      <h2 id="result-title">Preguntas que acompañan al resultado</h2>
+      <p id="result-text" class="result-text"></p>
+    </section>
+  </main>
+  <script src="/shared/app.js" defer></script>
+</body>
+</html>

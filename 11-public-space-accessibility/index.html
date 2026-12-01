@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Revisa una foto de una ruta peatonal con un modelo visual local.">
+  <title>Revisión de accesibilidad peatonal</title>
+  <link rel="stylesheet" href="/shared/styles.css">
+</head>
+<body class="theme-walkability" data-layout="photo-inspection">
+  <main class="shell walk-shell">
+    <a class="back-link" href="/">← Inicio</a>
+    <header class="walk-heading">
+      <p class="eyebrow">Acceso peatonal · revisión visual</p>
+      <h1>Detecta barreras visibles en un recorrido cotidiano.</h1>
+      <p>Adjunta una foto y describe qué quieres revisar. El modelo señala indicios; la evaluación requiere comprobar el lugar en persona.</p>
+    </header>
+    <form class="walk-review" data-assist-form data-project="public-space-audit">
+      <section class="walk-photo-column" aria-labelledby="photo-title">
+        <h2 id="photo-title">La imagen del recorrido</h2>
+        <figure class="walk-frame">
+          <img id="walk-preview" alt="Vista previa de la fotografía seleccionada del recorrido" hidden>
+          <figcaption id="walk-caption">Sin fotografía seleccionada · proporción 4:3</figcaption>
+        </figure>
+        <div class="field">
+          <label for="walk-image">Selecciona una foto</label>
+          <input id="walk-image" type="file" accept="image/jpeg,image/png,image/webp" data-image-input required>
+        </div>
+        <p class="walk-privacy">La imagen se procesa en este equipo con Ollama. Evita rostros, matrículas, direcciones exactas y cualquier dato que identifique a alguien.</p>
+      </section>
+      <section class="walk-brief" aria-labelledby="brief-title">
+        <h2 id="brief-title">Qué conviene observar</h2>
+        <div class="field">
+          <label for="route_context">Contexto general de la ruta</label>
+          <input id="route_context" name="route_context" required maxlength="500" placeholder="Cruce junto al mercado, tramo de acera…">
+        </div>
+        <div class="field">
+          <label for="accessibility_need">Necesidad de acceso a revisar</label>
+          <select id="accessibility_need" name="accessibility_need" required>
+            <option value="">Elige una prioridad</option>
+            <option>Continuidad del paso</option>
+            <option>Superficie y desniveles</option>
+            <option>Acceso en silla de ruedas</option>
+            <option>Señalización y orientación</option>
+            <option>Otra necesidad de movilidad</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="review_question">Pregunta para esta revisión</label>
+          <textarea id="review_question" name="review_question" required maxlength="700" placeholder="¿Hay un obstáculo visible que debamos comprobar en esta esquina?"></textarea>
+        </div>
+        <p id="form-error" class="error-message" role="alert"></p>
+        <button type="submit">Revisar la imagen</button>
+      </section>
+    </form>
+    <section id="result" class="walk-result" tabindex="-1" aria-labelledby="result-title" hidden>
+      <h2 id="result-title">Observaciones para comprobar</h2>
+      <p id="result-text" class="result-text"></p>
+    </section>
+  </main>
+  <script src="/shared/app.js" defer></script>
+</body>
+</html>

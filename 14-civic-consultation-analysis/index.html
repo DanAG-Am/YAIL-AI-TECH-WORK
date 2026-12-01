@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Organiza respuestas abiertas a una consulta pública y prepara una devolución.">
+  <title>Lectura de aportes ciudadanos</title>
+  <link rel="stylesheet" href="/shared/styles.css">
+</head>
+<body class="theme-consultation" data-layout="consultation-inbox">
+  <main class="shell consultation-shell">
+    <a class="back-link" href="/">← Inicio</a>
+    <header class="consultation-heading">
+      <p class="eyebrow">Consulta pública · revisión de aportes</p>
+      <h1>Encuentra acuerdos y desacuerdos en las respuestas recibidas.</h1>
+      <p>Ordena comentarios abiertos antes de preparar una devolución. El recuento describe solo estas respuestas: no estima lo que piensa toda la población.</p>
+    </header>
+    <form class="consultation-form" data-assist-form data-project="consultation-analysis">
+      <div class="consultation-question">
+        <div class="field">
+          <label for="consultation_question">Pregunta publicada</label>
+          <textarea id="consultation_question" name="consultation_question" required maxlength="1200" placeholder="¿Qué cambio ayudaría a cruzar con más seguridad la avenida del distrito?"></textarea>
+        </div>
+        <div class="field">
+          <label for="consultation_scope">Periodo y alcance de la consulta</label>
+          <input id="consultation_scope" name="consultation_scope" required maxlength="500" placeholder="Formulario abierto del 1 al 30 de junio; 3 barrios">
+        </div>
+      </div>
+      <section class="response-inbox" aria-labelledby="response-title">
+        <div class="inbox-heading">
+          <div>
+            <h2 id="response-title">Respuestas abiertas</h2>
+            <p>Una por renglón. Elimina nombres y detalles que identifiquen a quien respondió.</p>
+          </div>
+          <output id="response-count" aria-live="polite">0 aportes</output>
+        </div>
+        <label class="sr-only" for="responses">Respuestas recibidas, una por línea</label>
+        <textarea id="responses" name="responses" required maxlength="16000" placeholder="Ampliar el tiempo del semáforo peatonal.&#10;Añadir una rampa en la esquina del centro de salud."></textarea>
+      </section>
+      <p id="form-error" class="error-message" role="alert"></p>
+      <button type="submit">Ordenar las respuestas</button>
+    </form>
+    <section id="result" class="consultation-result" tabindex="-1" aria-labelledby="result-title" hidden>
+      <div class="result-label">Devolución preliminar</div>
+      <h2 id="result-title">Temas y matices</h2>
+      <p id="result-text" class="result-text"></p>
+    </section>
+  </main>
+  <script src="/shared/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orientación legal para microempresas</title>
+  <link rel="stylesheet" href="/shared/styles.css">
+</head>
+<body class="theme-legal" data-layout="editorial-source">
+  <main class="shell legal-shell">
+    <a class="back-link" href="/">← Inicio</a>
+    <header class="legal-masthead">
+      <p class="eyebrow">Lectura jurídica · material público</p>
+      <h1>Pregunta sobre el texto, no sobre un caso privado.</h1>
+      <p>Usa un fragmento oficial para preparar una explicación inicial. El enlace y el texto de origen quedan a la vista.</p>
+    </header>
+    <section class="legal-reading">
+      <aside class="legal-scope">
+        <h2>Antes de consultar</h2>
+        <p>No pegues expedientes, nombres ni datos confidenciales.</p>
+        <p>La herramienta no abre el enlace: analiza únicamente el fragmento que compartas.</p>
+        <p class="legal-limit">Orientación preliminar. Comprueba vigencia y jurisdicción con una fuente oficial o asesoría jurídica.</p>
+      </aside>
+      <form class="legal-form" data-assist-form data-project="legal-faq">
+        <div class="legal-meta">
+          <div class="field">
+            <label for="jurisdiction">País o jurisdicción</label>
+            <input id="jurisdiction" name="jurisdiction" required maxlength="200" autocomplete="country-name" placeholder="País, estado o municipio">
+          </div>
+          <div class="field">
+            <label for="source_name">Título de la fuente pública</label>
+            <input id="source_name" name="source_name" required maxlength="300" placeholder="Ley, reglamento o guía oficial">
+          </div>
+          <div class="field full">
+            <label for="source_url">Enlace a la fuente oficial</label>
+            <input id="source_url" name="source_url" type="url" required maxlength="1000" placeholder="https://">
+          </div>
+        </div>
+        <div class="field">
+          <label for="source_text">Fragmento de la fuente</label>
+          <textarea id="source_text" name="source_text" required maxlength="16000" placeholder="Copia el párrafo oficial que responde a tu pregunta."></textarea>
+        </div>
+        <div class="field">
+          <label for="question">Tu pregunta</label>
+          <textarea id="question" name="question" required maxlength="3000" placeholder="¿Qué requisito, plazo o concepto del fragmento te genera duda?"></textarea>
+        </div>
+        <p class="hint">No se consulta el resto del documento ni se verifica automáticamente que siga vigente.</p>
+        <p id="form-error" class="error-message" role="alert"></p>
+        <button type="submit">Explicar este fragmento</button>
+      </form>
+      <section id="result" class="result" tabindex="-1" aria-labelledby="result-title" hidden>
+        <h2 id="result-title">Borrador orientativo</h2>
+        <p id="result-text" class="result-text"></p>
+      </section>
+    </section>
+  </main>
+  <script src="/shared/app.js" defer></script>
+</body>
+</html>

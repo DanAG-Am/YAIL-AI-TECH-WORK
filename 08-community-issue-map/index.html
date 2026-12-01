@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bitácora de escucha comunitaria</title>
+  <link rel="stylesheet" href="/shared/styles.css">
+</head>
+<body class="theme-community" data-layout="community-log">
+  <main class="shell community-shell">
+    <a class="back-link" href="/">← Inicio</a>
+    <header class="community-heading">
+      <p class="eyebrow">Participación ciudadana · escucha temporal</p>
+      <h1>¿Qué problema conviene poner sobre la mesa?</h1>
+      <p>Reúne observaciones para iniciar una conversación. Los aportes viven solo en esta pestaña y no representan a toda la comunidad.</p>
+    </header>
+    <section class="community-log-layout">
+      <div class="panel community-collector">
+        <h2>Compartir una observación</h2>
+        <form id="community-form">
+          <div class="field">
+            <label for="community-area">Sector general (opcional)</label>
+            <input id="community-area" maxlength="160" placeholder="Ejemplo: alrededor del mercado central">
+          </div>
+          <div class="field">
+            <label for="community-note">¿Qué observaste y cuándo?</label>
+            <textarea id="community-note" required maxlength="1200" placeholder="Describe el lugar de forma amplia, el problema y el momento en que ocurre."></textarea>
+          </div>
+          <p id="community-add-error" class="error-message" role="alert"></p>
+          <button type="submit">Añadir aporte a esta sesión</button>
+        </form>
+        <p class="hint">No registres nombres, direcciones exactas ni datos que identifiquen a alguien.</p>
+      </div>
+      <section class="community-board">
+        <div class="board-heading"><h2>Registro de esta sesión</h2><span id="community-count">0 aportes</span></div>
+        <p id="community-empty" class="hint">Los aportes aparecerán aquí en el orden recibido. Al cerrar esta pestaña, se borran.</p>
+        <ul id="community-list" class="community-list" aria-live="polite"></ul>
+        <form data-assist-form data-project="community-map">
+          <input id="community-reports" name="reports" type="hidden">
+          <p id="form-error" class="error-message" role="alert"></p>
+          <button id="analyze-community" type="submit" disabled>Buscar temas en común</button>
+        </form>
+        <section id="result" class="result community-result" tabindex="-1" aria-labelledby="result-title" hidden>
+          <p class="community-caveat">Lectura cualitativa; no representa una encuesta de toda la comunidad.</p>
+          <h2 id="result-title">Temas para conversar</h2>
+          <p id="result-text" class="result-text"></p>
+        </section>
+      </section>
+    </section>
+  </main>
+  <script src="/shared/app.js" defer></script>
+</body>
+</html>

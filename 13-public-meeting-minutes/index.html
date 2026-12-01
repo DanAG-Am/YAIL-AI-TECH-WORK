@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Prepara un borrador de acta con acuerdos y tareas de una reunión pública.">
+  <title>Borrador de acta de reunión</title>
+  <link rel="stylesheet" href="/shared/styles.css">
+</head>
+<body class="theme-minutes" data-layout="minutes-chronology">
+  <main class="shell minutes-shell">
+    <a class="back-link" href="/">← Inicio</a>
+    <header class="minutes-cover">
+      <p class="eyebrow">Reuniones abiertas · acta de trabajo</p>
+      <h1>Deja por escrito lo acordado y lo que sigue pendiente.</h1>
+      <p>Convierte una transcripción en un borrador revisable. No se asignan tareas ni fechas que no se hayan dicho.</p>
+      <dl class="minutes-metadata">
+        <div><dt>Registro</dt><dd>Transcripción proporcionada</dd></div>
+        <div><dt>Salida</dt><dd>Acuerdos · preguntas · seguimiento</dd></div>
+      </dl>
+    </header>
+    <form class="minutes-form" data-assist-form data-project="meeting-minutes">
+      <div class="minutes-session">
+        <div class="field">
+          <label for="meeting_type">Tipo de reunión pública</label>
+          <input id="meeting_type" name="meeting_type" required maxlength="250" placeholder="Mesa de movilidad del distrito">
+        </div>
+        <div class="field">
+          <label for="meeting_date">Fecha</label>
+          <input id="meeting_date" name="meeting_date" required maxlength="100" placeholder="12 de mayo de 2026">
+        </div>
+      </div>
+      <div class="field">
+        <label for="agenda">Temas previstos</label>
+        <textarea id="agenda" name="agenda" required maxlength="3000" placeholder="Cruces escolares; tiempos del semáforo; próximos pasos."></textarea>
+      </div>
+      <div class="minutes-transcript">
+        <label for="transcript">Transcripción o notas tomadas durante la sesión</label>
+        <p class="minutes-note">Retira nombres, teléfonos y comentarios personales que no formen parte del acta pública.</p>
+        <textarea id="transcript" name="transcript" required maxlength="12000" placeholder="Pega notas en orden. Si las horas se conocen, consérvalas."></textarea>
+      </div>
+      <p id="form-error" class="error-message" role="alert"></p>
+      <button type="submit">Preparar el borrador</button>
+    </form>
+    <section id="result" class="minutes-output" tabindex="-1" aria-labelledby="result-title" hidden>
+      <p class="eyebrow">Para validar con quienes asistieron</p>
+      <h2 id="result-title">Borrador de acta</h2>
+      <p id="result-text" class="result-text"></p>
+    </section>
+  </main>
+  <script src="/shared/app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Buscador de oportunidades juveniles</title>
+  <link rel="stylesheet" href="/shared/styles.css">
+</head>
+<body class="theme-bulletin" data-layout="opportunity-catalog">
+  <main class="shell bulletin-shell">
+    <a class="back-link" href="/">← Inicio</a>
+    <header class="opportunity-header">
+      <p class="eyebrow">Orientación juvenil · convocatorias</p>
+      <h1>Encuentra una oportunidad que puedas revisar.</h1>
+      <p>Compara tus intereses con programas que una persona ya verificó. Mira requisitos y fechas antes de decidir si aplicar.</p>
+    </header>
+    <section class="opportunity-workspace">
+      <aside class="opportunity-guide">
+        <h2>Qué incluir en cada ficha</h2>
+        <dl class="opportunity-fields">
+          <div><dt>Programa</dt><dd>Nombre y organización responsable</dd></div>
+          <div><dt>Requisitos</dt><dd>Edad, experiencia o documentos</dd></div>
+          <div><dt>Cierre</dt><dd>Fecha confirmada en la fuente</dd></div>
+          <div><dt>Enlace</dt><dd>Página oficial de la convocatoria</dd></div>
+        </dl>
+        <p>No compartas tu nombre, dirección ni documentos. Las convocatorias no se buscan automáticamente.</p>
+      </aside>
+      <div class="opportunity-entry">
+        <form data-assist-form data-project="opportunity-matcher">
+          <div class="field">
+            <label for="profile">Intereses, habilidades y disponibilidad</label>
+            <textarea id="profile" name="profile" required maxlength="4000" placeholder="Diseño gráfico, zona metropolitana, disponibilidad por las tardes…"></textarea>
+          </div>
+          <div class="field">
+            <label for="opportunities">Convocatorias abiertas o próximas</label>
+            <textarea id="opportunities" name="opportunities" required maxlength="12000" placeholder="Una ficha por bloque: nombre | enlace oficial | requisitos | fecha de cierre | contacto"></textarea>
+            <p class="hint">Incluye solo datos que ya revisaste. La herramienta compara el texto que pegues.</p>
+          </div>
+          <p id="form-error" class="error-message" role="alert"></p>
+          <button type="submit">Comparar con mis intereses</button>
+        </form>
+      </div>
+      <section id="result" class="result" tabindex="-1" aria-labelledby="result-title" hidden>
+        <h2 id="result-title">Opciones para revisar</h2>
+        <p id="result-text" class="result-text"></p>
+      </section>
+    </section>
+  </main>
+  <script src="/shared/app.js" defer></script>
+</body>
+</html>

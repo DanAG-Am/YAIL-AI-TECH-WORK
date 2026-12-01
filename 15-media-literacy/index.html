@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Contrasta afirmaciones de publicaciones públicas con las fuentes disponibles.">
+  <title>Lectura crítica de publicaciones</title>
+  <link rel="stylesheet" href="/shared/styles.css">
+</head>
+<body class="theme-media" data-layout="claim-evidence">
+  <main class="shell media-shell">
+    <a class="back-link" href="/">← Inicio</a>
+    <header class="media-heading">
+      <p class="eyebrow">Información pública · lectura crítica</p>
+      <h1>Separa lo que afirma una publicación de lo que muestra la fuente.</h1>
+      <p>Contrasta un mensaje con un documento o sitio que tú consultaste. Esta herramienta no busca en internet ni certifica si algo es verdadero.</p>
+    </header>
+    <form class="evidence-form" data-assist-form data-project="media-literacy">
+      <section class="claim-column" aria-labelledby="claim-title">
+        <h2 id="claim-title">La publicación que recibiste</h2>
+        <div class="field">
+          <label for="post_context">¿Dónde y cuándo la viste?</label>
+          <input id="post_context" name="post_context" required maxlength="500" placeholder="Mensaje compartido en un grupo vecinal, 14 de junio">
+        </div>
+        <div class="field">
+          <label for="post_text">Texto o afirmación</label>
+          <textarea id="post_text" name="post_text" required maxlength="6000" placeholder="Copia el texto público. No pegues nombres de perfiles ni datos privados."></textarea>
+        </div>
+      </section>
+      <section class="evidence-column" aria-labelledby="evidence-title">
+        <h2 id="evidence-title">La fuente disponible</h2>
+        <div class="field">
+          <label for="source_name">Nombre del documento o sitio</label>
+          <input id="source_name" name="source_name" required maxlength="300" placeholder="Boletín de obras del municipio">
+        </div>
+        <div class="field">
+          <label for="source_url">Enlace de la fuente</label>
+          <input id="source_url" name="source_url" type="url" required maxlength="1200" placeholder="https://…">
+        </div>
+        <div class="field">
+          <label for="source_text">Fragmento que consultaste</label>
+          <textarea id="source_text" name="source_text" required maxlength="7000" placeholder="Pega el párrafo o dato que se relaciona con la afirmación."></textarea>
+        </div>
+      </section>
+      <p class="evidence-rule">El análisis compara únicamente estos dos textos. Una coincidencia parcial no confirma el contexto completo de una publicación.</p>
+      <p id="form-error" class="error-message" role="alert"></p>
+      <button type="submit">Contrastar los textos</button>
+    </form>
+    <section id="result" class="media-result" tabindex="-1" aria-labelledby="result-title" hidden>
+      <h2 id="result-title">Lo que respalda el material</h2>
+      <p id="result-text" class="result-text"></p>
+    </section>
+  </main>
+  <script src="/shared/app.js" defer></script>
+</body>
+</html>

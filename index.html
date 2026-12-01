@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Prototipos gratuitos de IA para negocios, inclusión y comunidades.">
+  <title>Ideas con IA para impacto</title>
+  <link rel="stylesheet" href="/shared/styles.css">
+</head>
+<body class="theme-home">
+  <main class="shell home-shell">
+    <header class="hero home-hero">
+      <p class="eyebrow">FUNDES · PRUEBAS PARA EL TRABAJO COTIDIANO</p>
+      <h1>Herramientas para decidir el próximo paso.</h1>
+      <p>Quince herramientas para negocios, organizaciones y espacios comunitarios. Unas calculan cifras; otras consultan un modelo local con lo que escribas. Revisa cada resultado antes de usarlo.</p>
+    </header>
+    <details class="setup" aria-labelledby="setup-title">
+      <summary id="setup-title">Preparar el modelo local</summary>
+      <ol>
+        <li>Instala <a href="https://ollama.com/">Ollama</a> y descarga un modelo local:
+          <pre><code>ollama pull qwen2.5:3b</code></pre>
+        </li>
+        <li>Para revisar fotografías de accesibilidad peatonal, descarga también un modelo visual:
+          <pre><code>ollama pull qwen2.5vl:3b</code></pre>
+        </li>
+        <li>En esta carpeta, inicia el servidor:
+          <pre><code>python3 app.py</code></pre>
+        </li>
+        <li>Abre <a href="http://127.0.0.1:8000">http://127.0.0.1:8000</a>. La app se enlaza únicamente en tu equipo.</li>
+      </ol>
+      <p id="model-status" class="status" role="status">Comprobando disponibilidad del modelo…</p>
+    </details>
+    <section class="directory" aria-labelledby="projects-title">
+      <div class="directory-heading">
+        <p class="eyebrow">ÍNDICE DE USO</p>
+        <h2 id="projects-title">Elige una situación</h2>
+      </div>
+      <nav class="project-index" aria-label="Herramientas disponibles">
+        <a class="project-card" href="/01-legal-faq/"><span>Derechos y trámites</span><h3>Entender una norma desde su fuente</h3><p>Pega un fragmento público y formula la duda concreta.</p></a>
+        <a class="project-card" href="/02-business-readiness/"><span>Gestión de negocio</span><h3>Encontrar una mejora para este mes</h3><p>Revisa ventas, tiempo, caja y herramientas del negocio.</p></a>
+        <a class="project-card" href="/03-voice-to-business-plan/"><span>Ideas en construcción</span><h3>Pasar de una nota de voz a una prueba</h3><p>Dicta o escribe. El borrador queda listo para corregir.</p></a>
+        <a class="project-card" href="/04-youth-opportunity-matcher/"><span>Juventudes</span><h3>Comparar intereses con convocatorias</h3><p>Trabaja solo con fechas y requisitos que ya verificaste.</p></a>
+        <a class="project-card" href="/05-legal-rights-explainer/"><span>Lectura accesible</span><h3>Hacer legible un derecho público</h3><p>Conserva el enlace original junto a una versión clara.</p></a>
+        <a class="project-card" href="/06-social-content-clinic/"><span>Comunicación de negocio</span><h3>Planear publicaciones con hechos propios</h3><p>Una semana de piezas a partir de lo que sí puedes afirmar.</p></a>
+        <a class="project-card" href="/07-supplier-readiness-assistant/"><span>Compras y proveeduría</span><h3>Separar requisitos de pendientes</h3><p>Ordena evidencias y redacta preguntas para el comprador.</p></a>
+        <a class="project-card" href="/08-community-issue-map/"><span>Participación ciudadana</span><h3>Reunir temas que merece conversar</h3><p>Una bitácora anónima, temporal y sin pretensión de encuesta.</p></a>
+        <a class="project-card" href="/09-inventory-demand-pilot/"><span>Inventario</span><h3>Calcular cuándo revisar una reposición</h3><p>Contrasta cuatro semanas de ventas con el plazo de entrega.</p></a>
+        <a class="project-card" href="/10-impact-evidence-dashboard/"><span>Seguimiento de programas</span><h3>Leer resultados sin atribuir de más</h3><p>Compara participación, adopción y cambios observados.</p></a>
+        <a class="project-card" href="/11-public-space-accessibility/"><span>Accesibilidad peatonal</span><h3>Revisar barreras visibles en un recorrido</h3><p>Analiza una foto con un modelo visual local y prepara puntos para verificar en terreno.</p></a>
+        <a class="project-card" href="/12-public-notice-accessibility/"><span>Avisos de servicios públicos</span><h3>Explicar un aviso sin alterar sus condiciones</h3><p>Compara el original con un borrador de lectura clara y conserva la fuente.</p></a>
+        <a class="project-card" href="/13-public-meeting-minutes/"><span>Reuniones abiertas</span><h3>Dejar acuerdos y pendientes en un acta</h3><p>Organiza notas sin inventar responsables, fechas ni consensos.</p></a>
+        <a class="project-card" href="/14-civic-consultation-analysis/"><span>Consultas ciudadanas</span><h3>Leer las respuestas y sus desacuerdos</h3><p>Reúne aportes abiertos y prepara una devolución con límites claros.</p></a>
+        <a class="project-card" href="/15-media-literacy/"><span>Lectura crítica de medios</span><h3>Contrastar una afirmación con su fuente</h3><p>Compara dos textos aportados; no simula búsquedas ni dicta veredictos.</p></a>
+      </nav>
+    </section>
+    <footer><p>Prototipos de prueba. Verifica los resultados y no ingreses datos personales o confidenciales.</p></footer>
+  </main>
+  <script src="/shared/app.js" defer></script>
+</body>
+</html>

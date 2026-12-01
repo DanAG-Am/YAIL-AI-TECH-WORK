@@ -1,0 +1,1 @@
+# No third-party Python packages are required; the app uses the standard library.

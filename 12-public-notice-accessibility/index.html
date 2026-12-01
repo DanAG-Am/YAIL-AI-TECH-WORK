@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Revisa y aclara avisos de servicios públicos conservando sus datos.">
+  <title>Lectura clara de avisos públicos</title>
+  <link rel="stylesheet" href="/shared/styles.css">
+</head>
+<body class="theme-notice" data-layout="notice-proof">
+  <main class="shell notice-shell">
+    <a class="back-link" href="/">← Inicio</a>
+    <header class="notice-heading">
+      <p class="eyebrow">Comunicación pública · lectura clara</p>
+      <h1>Haz más claro un aviso sin cambiar sus condiciones.</h1>
+      <p>Contrasta el texto original con una versión de lectura sencilla. Fechas, requisitos y datos de contacto deben permanecer fieles a la fuente.</p>
+    </header>
+    <section class="notice-sheet" aria-label="Revisión del aviso">
+      <form data-assist-form data-project="public-notice">
+        <div class="notice-meta">
+          <div class="field">
+            <label for="notice_name">Nombre del aviso</label>
+            <input id="notice_name" name="notice_name" required maxlength="300" placeholder="Inscripción a talleres de verano">
+          </div>
+          <div class="field">
+            <label for="audience">¿A quién va dirigido?</label>
+            <input id="audience" name="audience" required maxlength="300" placeholder="Familias que viven en el distrito">
+          </div>
+        </div>
+        <div class="field">
+          <label for="source_url">Enlace oficial de origen</label>
+          <input id="source_url" name="source_url" type="url" required maxlength="1200" placeholder="https://…">
+        </div>
+        <div class="notice-text-heading">
+          <label for="notice_text">Texto del aviso</label>
+          <span id="notice-count" aria-live="polite">0 palabras</span>
+        </div>
+        <textarea id="notice_text" name="notice_text" required maxlength="12000" placeholder="Pega el contenido público del aviso, sin datos personales."></textarea>
+        <p class="notice-caution">No pegues expedientes, números de identificación ni información privada. El resultado es un borrador para revisión editorial.</p>
+        <p id="form-error" class="error-message" role="alert"></p>
+        <button type="submit">Comparar las versiones</button>
+      </form>
+      <aside class="notice-margin" aria-label="Criterios de edición">
+        <h2>Una revisión útil conserva</h2>
+        <ol>
+          <li>Fechas y horarios</li>
+          <li>Requisitos y excepciones</li>
+          <li>Canales oficiales de atención</li>
+          <li>La fuente consultable</li>
+        </ol>
+        <p>Si un dato no aparece en el original, queda como pregunta para quien publica el aviso.</p>
+      </aside>
+    </section>
+    <section id="result" class="notice-result" tabindex="-1" aria-labelledby="result-title" hidden>
+      <h2 id="result-title">Borrador para revisar</h2>
+      <p id="result-text" class="result-text"></p>
+    </section>
+  </main>
+  <script src="/shared/app.js" defer></script>
+</body>
+</html>

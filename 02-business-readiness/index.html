@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Diagnóstico para fortalecer un negocio</title>
+  <link rel="stylesheet" href="/shared/styles.css">
+</head>
+<body class="theme-diagnostic" data-layout="business-timeline">
+  <main class="shell diagnostic-shell">
+    <a class="back-link" href="/">← Inicio</a>
+    <header class="diagnostic-header">
+      <p class="eyebrow">Revisión breve de negocio</p>
+      <h1>¿Qué cambio aliviaría el trabajo de este mes?</h1>
+      <p>Describe cómo vendes, organizas el dinero y resuelves la operación. La ruta propone acciones pequeñas, no una calificación.</p>
+    </header>
+    <ol class="diagnostic-route" aria-label="Cronología de la revisión">
+      <li><b>Hoy</b><span>Cuenta cómo trabajas y señala el atasco</span></li>
+      <li><b>Esta semana</b><span>Elige una acción que puedas comprobar</span></li>
+      <li><b>En 30 días</b><span>Revisa qué cambió y qué no</span></li>
+    </ol>
+    <section class="diagnostic-work">
+      <aside class="diagnostic-note">
+        <h2>Haz una revisión práctica</h2>
+        <p>No incluyas datos de clientes, contraseñas ni números de cuenta.</p>
+        <p>Usa cantidades aproximadas si prefieres no compartir cifras exactas.</p>
+      </aside>
+      <form data-assist-form data-project="business-readiness">
+        <div class="form-grid">
+          <div class="field">
+            <label for="business_type">¿Qué tipo de negocio tienes?</label>
+            <input id="business_type" name="business_type" required maxlength="300" placeholder="Tienda de abarrotes, taller de costura, venta de alimentos…">
+          </div>
+          <div class="field">
+            <label for="priority">¿Cuál es tu prioridad principal?</label>
+            <select id="priority" name="priority" required>
+              <option value="">Selecciona una opción</option>
+              <option>Vender más</option>
+              <option>Ordenar las finanzas</option>
+              <option>Ahorrar tiempo</option>
+              <option>Mejorar el inventario</option>
+              <option>Usar herramientas digitales</option>
+              <option>Reducir desperdicios</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="digital">Herramientas digitales que ya usas</label>
+            <textarea id="digital" name="digital" required maxlength="1500" placeholder="Por ejemplo: WhatsApp, hojas de cálculo, pagos digitales…"></textarea>
+          </div>
+          <div class="field">
+            <label for="sales">¿Cómo consigues clientes y registras ventas?</label>
+            <textarea id="sales" name="sales" required maxlength="1500" placeholder="¿Anotas cada venta? ¿Qué producto se vende más?"></textarea>
+          </div>
+          <div class="field">
+            <label for="finances">¿Cómo llevas tus ingresos y gastos?</label>
+            <textarea id="finances" name="finances" required maxlength="1500"></textarea>
+          </div>
+          <div class="field">
+            <label for="operations">¿Qué reto tienes en la operación o inventario?</label>
+            <textarea id="operations" name="operations" required maxlength="1500" placeholder="Describe una tarea que se retrasa o se repite cada semana."></textarea>
+          </div>
+        </div>
+        <p id="form-error" class="error-message" role="alert"></p>
+        <button type="submit">Armar mi ruta de 30 días</button>
+      </form>
+      <section id="result" class="result diagnostic-result" tabindex="-1" aria-labelledby="result-title" hidden>
+        <h2 id="result-title">Plan inicial de 30 días</h2>
+        <p id="result-text" class="result-text"></p>
+      </section>
+    </section>
+  </main>
+  <script src="/shared/app.js" defer></script>
+</body>
+</html>

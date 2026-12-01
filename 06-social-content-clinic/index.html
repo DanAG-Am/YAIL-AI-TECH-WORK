@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Taller de contenido para negocios</title>
+  <link rel="stylesheet" href="/shared/styles.css">
+</head>
+<body class="theme-content" data-layout="editorial-calendar">
+  <main class="shell content-shell">
+    <a class="back-link" href="/">← Inicio</a>
+    <header class="content-header">
+      <p class="eyebrow">Comunicación para negocios pequeños</p>
+      <h1>Cuenta lo que haces sin inventar una historia.</h1>
+      <p>Arma una semana de publicaciones con detalles reales del producto, el proceso y la atención al público.</p>
+    </header>
+    <section class="content-workbench">
+      <aside class="content-calendar">
+        <h2>Una semana, siete motivos para contar</h2>
+        <ol class="week-ledger">
+          <li><span>Lun</span><strong>El producto</strong><small>Qué ofreces hoy</small></li>
+          <li><span>Mar</span><strong>El proceso</strong><small>Un paso del trabajo</small></li>
+          <li><span>Mié</span><strong>Una pregunta</strong><small>Respuesta útil al público</small></li>
+          <li><span>Jue</span><strong>Los materiales</strong><small>Origen o preparación</small></li>
+          <li><span>Vie</span><strong>La persona</strong><small>Quién está detrás</small></li>
+          <li><span>Sáb</span><strong>El uso</strong><small>Cómo elegir o cuidar</small></li>
+          <li><span>Dom</span><strong>La semana próxima</strong><small>Qué se puede encargar</small></li>
+        </ol>
+        <figure class="photo-placeholder" role="img" aria-label="Espacio vacío para fotografía vertical de un producto elaborado en un pequeño taller.">
+          <div aria-hidden="true"></div>
+          <figcaption>Foto 4:5 pendiente. Búsqueda sugerida: “panadería artesanal proceso elaboración producto Wikimedia Commons CC BY”.</figcaption>
+        </figure>
+      </aside>
+      <section class="content-sheet">
+        <form data-assist-form data-project="content-clinic">
+          <div class="form-grid">
+            <div class="field">
+              <label for="business">¿Qué negocio o proyecto contamos?</label>
+              <input id="business" name="business" required maxlength="300" placeholder="Panadería, taller de reparación, cooperativa textil…">
+            </div>
+            <div class="field">
+              <label for="platform">¿Dónde publicarás?</label>
+              <select id="platform" name="platform" required>
+                <option value="">Elige un canal</option>
+                <option>Instagram</option><option>Facebook</option><option>WhatsApp</option>
+                <option>TikTok</option><option>Otro canal social</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="audience">¿A quién quieres llegar?</label>
+              <input id="audience" name="audience" required maxlength="400">
+            </div>
+            <div class="field">
+              <label for="voice">¿Cómo habla tu negocio?</label>
+              <input id="voice" name="voice" required maxlength="400" placeholder="Cercano, alegre, directo…">
+            </div>
+            <div class="field full">
+              <label for="offer">Producto, servicio o historia de esta semana</label>
+              <textarea id="offer" name="offer" required maxlength="1500"></textarea>
+            </div>
+            <div class="field full">
+              <label for="facts">Datos que podemos afirmar con seguridad</label>
+              <textarea id="facts" name="facts" required maxlength="2000" placeholder="Horarios, ingredientes, materiales, proceso, zona de entrega…"></textarea>
+              <p class="hint">No incluyas información privada de clientes ni afirmaciones que no hayas confirmado.</p>
+            </div>
+          </div>
+          <p id="form-error" class="error-message" role="alert"></p>
+          <button type="submit">Preparar el calendario</button>
+        </form>
+        <section id="result" class="result content-result" tabindex="-1" aria-labelledby="result-title" hidden>
+          <h2 id="result-title">Tu semana de contenido</h2>
+          <p id="result-text" class="result-text"></p>
+        </section>
+      </section>
+    </section>
+  </main>
+  <script src="/shared/app.js" defer></script>
+</body>
+</html>

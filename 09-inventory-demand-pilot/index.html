@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Un punto de reposición sencillo</title>
+  <link rel="stylesheet" href="/shared/styles.css">
+</head>
+<body class="theme-inventory" data-layout="inventory-ledger">
+  <main class="shell inventory-shell">
+    <a class="back-link" href="/">← Inicio</a>
+    <header class="inventory-heading">
+      <p class="eyebrow">Control de existencias · cálculo de referencia</p>
+      <h1>Calcula un umbral de reposición con tus ventas.</h1>
+      <p>Usa cuatro semanas de datos y el plazo habitual del proveedor. El resultado orienta una revisión; no genera un pedido.</p>
+    </header>
+    <section class="inventory-layout">
+      <section class="panel inventory-inputs">
+        <form data-assist-form data-project="inventory-pilot" id="inventory-form">
+          <div class="field">
+            <label for="product">Producto o referencia</label>
+            <input id="product" name="product" required maxlength="200" placeholder="Café molido, bolsas de 500 g">
+          </div>
+          <div class="field">
+            <label for="unit">Unidad de conteo</label>
+            <input id="unit" name="unit" required maxlength="40" placeholder="bolsas">
+          </div>
+          <fieldset class="sales-weeks">
+            <legend>Ventas de las últimas cuatro semanas</legend>
+            <div class="week-inputs">
+              <label>Semana 1<input name="week_1" type="number" min="0" step="any" required></label>
+              <label>Semana 2<input name="week_2" type="number" min="0" step="any" required></label>
+              <label>Semana 3<input name="week_3" type="number" min="0" step="any" required></label>
+              <label>Semana 4<input name="week_4" type="number" min="0" step="any" required></label>
+            </div>
+          </fieldset>
+          <div class="form-grid">
+            <div class="field">
+              <label for="on_hand">Existencia actual</label>
+              <input id="on_hand" name="on_hand" type="number" min="0" step="any" required>
+            </div>
+            <div class="field">
+              <label for="lead_days">Días que tarda el proveedor</label>
+              <input id="lead_days" name="lead_days" type="number" min="1" max="365" step="1" required>
+            </div>
+          </div>
+          <p id="form-error" class="error-message" role="alert"></p>
+          <button type="submit">Interpretar este cálculo</button>
+        </form>
+      </section>
+      <aside class="reorder-card" aria-live="polite">
+        <p class="eyebrow">Umbral de referencia</p>
+        <p class="reorder-number" id="reorder-point">—</p>
+        <p id="reorder-message">Completa las ventas para ver un punto de reposición orientativo.</p>
+        <div class="reorder-rule"><span>Demanda en entrega</span><strong id="lead-demand">—</strong></div>
+        <div class="reorder-rule"><span>Reserva: una semana</span><strong id="safety-buffer">—</strong></div>
+        <p class="hint">Umbral = promedio semanal × días de entrega ÷ 7 + una semana de reserva. No es una orden automática.</p>
+      </aside>
+    </section>
+    <section id="result" class="result inventory-result" tabindex="-1" aria-labelledby="result-title" hidden>
+      <h2 id="result-title">Lectura del cálculo</h2>
+      <p id="result-text" class="result-text"></p>
+    </section>
+  </main>
+  <script src="/shared/app.js" defer></script>
+</body>
+</html>
